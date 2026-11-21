@@ -1,6 +1,6 @@
 # Validation — 2026-11-06
 
-## Sable multipart collisions (alpha.28.1, NeoForge 1.21.1)
+## Sable multipart collisions (alpha.29, NeoForge 1.21.1)
 
 Tested on NeoForge 21.1.266 with Engineering’s Sable 2.0.6, Create 6.0.10, Create Aeronautics 1.3.2 and Sable Physics Compat 1.3.0 in an isolated world. All 31 required server GameTests passed. A falling Sable stone body rested on a glass multipart floor, then dropped half a block and settled again when the glass moved to the bottom half. The block state stayed identical during the edit. A separate check read the occupied glass cells from a Create contraption’s captured block data.
 

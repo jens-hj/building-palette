@@ -79,8 +79,12 @@ tasks.named('jar') {
     archiveClassifier = 'neoforge'
     from(project(':common').sourceSets.main.output)
 }
-tasks.named('sourcesJar') { archiveClassifier = 'neoforge-sources'; from(project(':common').sourceSets.main.allSource) }
 def releaseVersion = project.version.toString()
+tasks.named('sourcesJar') {
+    archiveClassifier = 'neoforge-sources'
+    from(project(':common').sourceSets.main.allSource)
+    manifest.attributes('Implementation-Version': releaseVersion)
+}
 processResources {
     inputs.property 'version', releaseVersion
     filesMatching('META-INF/neoforge.mods.toml') { expand version: releaseVersion }

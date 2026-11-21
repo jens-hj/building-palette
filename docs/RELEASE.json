@@ -3,7 +3,7 @@
   "url": "https://modrinth.com/mod/building-palette",
   "status": "withheld",
   "requested_status": "unlisted",
-  "version": "0.1.0-alpha.28.1",
+  "version": "0.1.0-alpha.29",
   "minecraft_version": "1.21.1",
   "version_type": "alpha",
   "environment": "client_and_server",
@@ -32,23 +32,23 @@
       ]
     },
     "neoforge": {
-      "version_id": "dGAIjW8T",
-      "version": "0.1.0-alpha.28.1+1.21.1-neoforge",
-      "url": "https://modrinth.com/mod/building-palette/version/dGAIjW8T",
+      "version_id": "Fd4YoFbd",
+      "version": "0.1.0-alpha.29+1.21.1-neoforge",
+      "url": "https://modrinth.com/mod/building-palette/version/Fd4YoFbd",
       "files": [
         {
-          "filename": "building-palette-0.1.0-alpha.28.1-neoforge.jar",
+          "filename": "building-palette-0.1.0-alpha.29-neoforge.jar",
           "hashes": {
-            "sha512": "91d7871d7a5ecba24a5520eebdda2b39ee7e2f71aec404a6582efe5a26f96e418acde45f1882085126132357ad4e32a71d6373ec2fb7efe6073f86a9fd488701",
-            "sha1": "eb88a14e57805ff02c66fa3b7069609e1d5928d3"
+            "sha1": "52b8cfaa4c1473d67654f7262f80145a3d9d82b6",
+            "sha512": "849b9efdc61851c46fde82602275758ed943182e1213c0905604675e83874ebc04830d7da9857a9cfd42b426900dd06ebf073ac0203c591b7060f6ff5c1d89e3"
           },
           "primary": true
         },
         {
-          "filename": "building-palette-0.1.0-alpha.28.1-neoforge-sources.jar",
+          "filename": "building-palette-0.1.0-alpha.29-neoforge-sources.jar",
           "hashes": {
-            "sha1": "5a57f228ef9e39922c49eba1652b066d95e98b52",
-            "sha512": "1a857d61fb3033e5a7aee2dbb0191b74b4d49e0ef3c6cd3032b6f670548cdb23cb4aa16e12980085dea4e7b9fc9937adfdc8fbec56fda763eaf298443aa003f4"
+            "sha512": "40c7abdfd7963f46adaaa9e9ba2135d246d7bedef822bf40630b71c149f3a8334b63678a777473970a69691e8c819957a7edc817495151ec23bad7c6ca6f96c5",
+            "sha1": "0237e65ef9de6c53dfa06ec99909d0919657f17f"
           },
           "primary": false
         }
