@@ -1,5 +1,13 @@
 # Validation — 2026-11-06
 
+## Offgrid 1.0.7 — alpha.30
+
+Built and tested against Offgrid 1.0.7 and Clutter No More 3.1.3. The Offgrid methods the optional mixins target (`Blocklogging.compute`/`fit`, `Covers.raw`, `Surfaces.offsetFor`) keep their 1.0.6 signatures. On 1.21.1 all 32 NeoForge and 30 Fabric server tests passed, the shared model suite passed 414,333 assertions, and the muted client suite passed on both loaders on a private display.
+
+A new server test places sand, cobblestone and a barrel on every face of native slabs, vertical slabs, steps, vertical steps and combined blocks, in both placement modes: the piece is unchanged and the block lands beside it.
+
+A report of sand and Sophisticated Storage barrels replacing the block they were clicked on was traced with a client-side probe (`-Pprobe`) inside a copy of the Engineering pack (360 of its mods; Sinytra Connector, its Fabric mods and a few mods that do not start in a development run were left out). With only Building Palette, Clutter No More and Offgrid all 144 probe placements were correct. In the pack the clicked block was replaced on plain stone, dirt and planks as well as on pieces, and the stack trace named Create: Food 3.1.0 (`BlockFoodConversion.tryTransform`): it treats the clicked block and the held item as a two-item crafting grid and swaps the block for the result, which is how sand becomes suspicious sand (Supplementaries adds a suspicious-sand crafting recipe) and how a Sophisticated Storage barrel takes the clicked block's place. Which barrel recipe matches was not identified. Building Palette, Clutter No More and Offgrid are not involved.
+
 ## Sable multipart collisions (alpha.29, NeoForge 1.21.1)
 
 Tested on NeoForge 21.1.266 with Engineering’s Sable 2.0.6, Create 6.0.10, Create Aeronautics 1.3.2 and Sable Physics Compat 1.3.0 in an isolated world. All 31 required server GameTests passed. A falling Sable stone body rested on a glass multipart floor, then dropped half a block and settled again when the glass moved to the bottom half. The block state stayed identical during the edit. A separate check read the occupied glass cells from a Create contraption’s captured block data.
