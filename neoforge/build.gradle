@@ -23,7 +23,7 @@ dependencies {
     }
     implementation project(':common')
     implementation 'maven.modrinth:clutternomore:aP8yK8nm'
-    implementation 'maven.modrinth:offgrid:Dh9cO38a'
+    implementation 'maven.modrinth:offgrid:dzfQieE4'
     compileOnly 'maven.modrinth:travelersbackpack:YYMC88eu'
     compileOnly 'maven.modrinth:omnivault:UHlYyKKQ'
     if (providers.gradleProperty('neoOmniVault').isPresent()) runtimeOnly 'maven.modrinth:omnivault:UHlYyKKQ'
@@ -118,7 +118,7 @@ modrinth {
         optional.project 'travelersbackpack'
         optional.project 'omnivault'
         required.version 'aP8yK8nm'
-        required.version 'Dh9cO38a'
+        required.version 'dzfQieE4'
     }
 }
 tasks.named('modrinth') { notCompatibleWithConfigurationCache('Minotaur reads Task.project') }

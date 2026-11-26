@@ -21,8 +21,8 @@ dependencies {
     compileOnly "maven.modrinth:modmenu:21.0.0"
     compileOnly "maven.modrinth:travelersbackpack:y1lpIqJS"
     localRuntime "maven.modrinth:clutternomore:Chc4Pi2b"
-    localRuntime "maven.modrinth:offgrid:IBTjtUTI"
-    compileOnly "maven.modrinth:offgrid:IBTjtUTI"
+    localRuntime "maven.modrinth:offgrid:DHVpQJOX"
+    compileOnly "maven.modrinth:offgrid:DHVpQJOX"
     // Optional compat; on the dev runtime so the game tests cover it.
     compileOnly "maven.modrinth:omnivault:hfogg92G"
     localRuntime "maven.modrinth:omnivault:hfogg92G"
@@ -59,7 +59,7 @@ fabricApi {
 }
 
 // Offgrid API for blocklogging assertions; Offgrid itself is already on the dev runtime.
-dependencies { gametestCompileOnly "maven.modrinth:offgrid:IBTjtUTI"; gametestCompileOnly "maven.modrinth:omnivault:hfogg92G" }
+dependencies { gametestCompileOnly "maven.modrinth:offgrid:DHVpQJOX"; gametestCompileOnly "maven.modrinth:omnivault:hfogg92G" }
 sourceSets.gametest.java.srcDirs rootProject.file('src/gametest/java'), rootProject.file('common/src/testFixtures/java')
 sourceSets.gametest.resources.srcDir rootProject.file('src/gametest/resources')
 sourceSets.test.java.srcDir rootProject.file('common/src/test/java')
@@ -179,7 +179,7 @@ modrinth {
         optional.project 'omnivault'
         required.project 'fabric-api'
         required.version 'Chc4Pi2b'
-        required.version 'IBTjtUTI'
+        required.version 'DHVpQJOX'
     }
 }
 tasks.named('modrinth') { notCompatibleWithConfigurationCache('Minotaur reads Task.project') }

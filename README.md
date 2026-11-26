@@ -27,13 +27,13 @@ Fabric requirements:
 - Minecraft 26.3, Java 25, Fabric Loader 0.19.5 or later
 - Fabric API 0.165.0+26.3
 - Clutter No More **3.1.3+26.3** (3.1.x)
-- Offgrid **1.0.5+26.3** (1.0.x)
+- Offgrid **1.0.7+26.3** (1.0.x)
 
 NeoForge requirements:
 
 - NeoForge **26.3.0.76** or later for Minecraft 26.3
 - Clutter No More **3.1.3+26.3** (3.1.x), NeoForge build
-- Offgrid **1.0.5+26.3** (1.0.x), NeoForge build
+- Offgrid **1.0.7+26.3** (1.0.x), NeoForge build
 
 Fabric API and Mod Menu are only used on Fabric. Forge is not supported. Use the same loader on client and server. A Fabric-to-NeoForge modpack migration is separate from updating Building Palette.
 

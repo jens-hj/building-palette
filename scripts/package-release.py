@@ -14,8 +14,8 @@ destination = root / 'build/release'
 destination.mkdir(parents=True, exist_ok=True)
 hashes = []
 for loader, directory, companions in [
-    ('fabric', root / 'build/libs', ('Chc4Pi2b', 'IBTjtUTI')),
-    ('neoforge', root / 'neoforge/build/libs', ('aP8yK8nm', 'Dh9cO38a')),
+    ('fabric', root / 'build/libs', ('Chc4Pi2b', 'DHVpQJOX')),
+    ('neoforge', root / 'neoforge/build/libs', ('aP8yK8nm', 'dzfQieE4')),
 ]:
     artifact = directory / f'building-palette-{version}-{loader}.jar'
     with zipfile.ZipFile(artifact) as jar:
