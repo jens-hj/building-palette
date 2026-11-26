@@ -10,7 +10,15 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.NeoForge;
 
 public final class NeoClientTest extends PaletteClientTest {
-    public static void install() { var test = new NeoClientTest(); NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> test.tick()); }
+    public static void install() {
+        var test = new NeoClientTest(); NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> test.tick());
+        // Probe runs: show who puts a block entity block where the probe clicks.
+        if (Boolean.getBoolean("building_palette.probe")) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent event) -> {
+            if (event.getLevel().isClientSide() || !event.getPos().equals(new BlockPos(0, -59, 0)) || !event.getState().hasBlockEntity() || traces++ >= 6) return;
+            new Throwable("[Palette Probe] " + event.getState() + " set at the clicked block").printStackTrace(System.out);
+        });
+    }
+    private static int traces;
     @Override protected void checkLoading() {
         if (mc.screen instanceof net.neoforged.neoforge.client.gui.LoadingErrorScreen) throw new AssertionError("NeoForge loading errors; see client log");
     }

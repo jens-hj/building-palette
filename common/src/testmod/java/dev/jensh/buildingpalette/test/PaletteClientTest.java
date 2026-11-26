@@ -33,7 +33,7 @@ public abstract class PaletteClientTest {
     private static final BlockPos CENTER = new BlockPos(0, Y, 0);
     private final Queue<Step> steps = new ArrayDeque<>();
     private boolean started, seeded, done;
-    private int delay, ticks;
+    private int delay, ticks, idle;
     protected Minecraft mc;
     /** The loader's render data and replaced carrier model are present at pos. */
     protected abstract void geometry(BlockPos pos);
@@ -48,7 +48,9 @@ public abstract class PaletteClientTest {
             if (!started) {
                 checkLoading();
                 if (ticks > 3000) throw new AssertionError("Never reached the title screen; stuck on " + mc.screen);
-                if (!(mc.screen instanceof TitleScreen)) return;
+                // Packs open their own first-run notices in front of the title screen; start from any screen once loading is over.
+                boolean notice = Boolean.getBoolean("building_palette.probe") && mc.screen != null && mc.getOverlay() == null && ++idle > 100;
+                if (!(mc.screen instanceof TitleScreen) && !notice) return;
                 started = true;
                 mc.createWorldOpenFlows().createFreshLevel("palette-test-" + System.currentTimeMillis(),
                     new LevelSettings("Building Palette test", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
@@ -57,7 +59,7 @@ public abstract class PaletteClientTest {
                 return;
             }
             if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) return;
-            if (!seeded) { seeded = true; seed(); scenario(); delay = Integer.getInteger("building_palette.settle_ticks", 60); }
+            if (!seeded) { seeded = true; seed(); if (Boolean.getBoolean("building_palette.probe")) probe(); else scenario(); delay = Integer.getInteger("building_palette.settle_ticks", 60); }
             if (delay-- > 0) return;
             var step = steps.poll();
             if (step != null) { step.action.run(); delay = step.delay; }
@@ -169,6 +171,66 @@ public abstract class PaletteClientTest {
         add(8, () -> require(ClientPlatform.INSTANCE.sendPick(new PickPayload(CENTER)), "Server does not accept material picks"));
         add(3, () -> require(Materials.get(mc.player.getMainHandItem()).shape() == Shape.STAIR && MaterialStacks.units(mc.player.getMainHandItem()) == 65, "Pick-block did not reshape held material"));
         add(10, () -> finish(true, "Graphical, packet, inventory, partial mining and terrain tests passed"));
+    }
+    /** Diagnostic, -Dbuilding_palette.probe=true: place unmanaged blocks on a range of targets through the
+     * real client and report what ended up where. Asserts nothing; read the "[Palette Probe]" log lines. */
+    private void probe() {
+        BlockPos p = CENTER.above();
+        Map<String, Consumer<ServerLevel>> targets = new LinkedHashMap<>();
+        targets.put("stone", l -> l.setBlock(p, Blocks.STONE.defaultBlockState(), 3));
+        targets.put("dirt", l -> l.setBlock(p, Blocks.DIRT.defaultBlockState(), 3));
+        targets.put("planks", l -> l.setBlock(p, Blocks.OAK_PLANKS.defaultBlockState(), 3));
+        targets.put("sand", l -> l.setBlock(p, Blocks.SAND.defaultBlockState(), 3));
+        targets.put("vanilla_slab", l -> l.setBlock(p, Blocks.OAK_SLAB.defaultBlockState(), 3));
+        targets.put("slab", l -> Placement.store(l, p, new Cells().place(0b00110011, "minecraft:oak_planks"), false));
+        targets.put("top_slab", l -> Placement.store(l, p, new Cells().place(0b11001100, "minecraft:oak_planks"), false));
+        targets.put("vertical_slab", l -> Placement.store(l, p, new Cells().place(0b00001111, "minecraft:oak_planks"), false));
+        targets.put("step", l -> Placement.store(l, p, new Cells().place(0b00000011, "minecraft:oak_planks"), false));
+        targets.put("corner", l -> Placement.store(l, p, new Cells().place(0b00000001, "minecraft:oak_planks"), false));
+        targets.put("stair", l -> Placement.store(l, p, new Cells().place(0b00111111, "minecraft:oak_planks"), false));
+        targets.put("mixed", l -> Placement.store(l, p, new Cells().place(0b00001111, "minecraft:oak_planks").place(0b00110000, "minecraft:stone_bricks"), false));
+        List<Item> items = new ArrayList<>(List.of(Items.SAND, Items.COBBLESTONE, Items.BARREL));
+        for (String id : System.getProperty("building_palette.probe_items", "sophisticatedstorage:barrel").split(",")) {
+            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
+            if (item != Items.AIR) items.add(item);
+        }
+        String only = System.getProperty("building_palette.probe_targets", "");
+        if (!only.isEmpty()) targets.keySet().retainAll(Set.of(only.split(",")));
+        for (boolean survival : new boolean[]{true, false}) for (var target : targets.entrySet()) for (Item item : items) for (Direction face : new Direction[]{Direction.UP, Direction.SOUTH}) {
+            String[] before = new String[1];
+            add(3, () -> {
+                command("kill @e[type=!minecraft:player]");
+                command("fill -2 " + (Y + 1) + " -2 2 " + (Y + 4) + " 2 minecraft:air");
+                command("fill -2 " + Y + " -2 2 " + Y + " 2 minecraft:air");
+                command("setblock 0 " + Y + " 0 minecraft:glass");
+                command("tp @a 0.5 " + (face == Direction.DOWN ? Y : Y + 1) + " 2.5 180 0");
+                server(s -> {
+                    target.getValue().accept(s.overworld());
+                    before[0] = s.overworld().getBlockState(p) + "/" + (Placement.existing(s.overworld(), p) == null ? "-" : Placement.existing(s.overworld(), p).occupied());
+                    var player = s.getPlayerList().getPlayers().getFirst();
+                    player.setGameMode(survival ? GameType.SURVIVAL : GameType.CREATIVE);
+                    player.getInventory().selected = 0; player.getInventory().setItem(0, new ItemStack(item, 16)); player.inventoryMenu.broadcastChanges();
+                });
+            });
+            String[] client = new String[1];
+            add(4, () -> {
+                Vec3 centre = Vec3.atCenterOf(p), from = centre.add(Vec3.atLowerCornerOf(face.getNormal()).scale(1.4)).add(face.getAxis() == Direction.Axis.Y ? new Vec3(-.2, 0, -.2) : new Vec3(-.2, -.3, 0));
+                Vec3 to = from.subtract(Vec3.atLowerCornerOf(face.getNormal()).scale(2.5));
+                var hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(p)) { client[0] = "no hit " + hit.getBlockPos(); return; }
+                mc.player.getInventory().selected = 0;
+                var result = mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
+                client[0] = hit.getDirection() + " " + result + " predicted " + mc.level.getBlockState(p).getBlock();
+            });
+            add(1, () -> server(s -> {
+                var l = s.overworld();
+                String after = l.getBlockState(p) + "/" + (Placement.existing(l, p) == null ? "-" : Placement.existing(l, p).occupied());
+                System.out.println("[Palette Probe] " + (after.equals(before[0]) ? "ok   " : "REPLACED ") + (survival ? "survival " : "creative ") + item + " on " + face + " of " + target.getKey()
+                    + ": client " + client[0] + "; was " + before[0] + " now " + after + "; beside " + l.getBlockState(p.relative(face)).getBlock()
+                    + "; overlays " + dev.tazer.offgrid.world.Cells.overlays(l, p).size() + "; client now " + mc.level.getBlockState(p).getBlock());
+            }));
+        }
+        add(5, () -> finish(true, "Probe complete"));
     }
     private void finish(boolean passed, String message) {
         done = true; TestInput.alt = false; TestInput.hover = null;

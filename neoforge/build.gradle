@@ -37,12 +37,14 @@ neoForge {
             systemProperty 'building_palette.client_test', 'true'
             // A full pack on a software renderer needs longer before the first chunk meshes exist.
             if (packMods.isPresent()) systemProperty 'building_palette.settle_ticks', '400'
+            if (providers.gradleProperty('probe').isPresent()) systemProperty 'building_palette.probe', 'true'
+            if (providers.gradleProperty('probeTargets').isPresent()) systemProperty 'building_palette.probe_targets', providers.gradleProperty('probeTargets').get()
             systemProperty 'building_palette.previews', rootProject.file('build/previews').absolutePath
             systemProperty 'building_palette.test_result', rootProject.file('build/client-result.json').absolutePath
         }
     }
 }
-if (packMods.isPresent()) neoForge.runs.configureEach { jvmArgument '-Xmx6G' }
+if (packMods.isPresent()) neoForge.runs.configureEach { jvmArgument '-Xmx' + providers.gradleProperty('packHeap').getOrElse('6G') }
 repositories {
     exclusiveContent {
         forRepository { maven { url = 'https://maven.ryanhcode.dev/releases' } }
