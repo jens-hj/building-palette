@@ -23,6 +23,8 @@ public final class NeoPaletteTests {
     @GameTest(template = "empty", timeoutTicks = 120)
     public static void sophisticatedstoragemerges(GameTestHelper test) { if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) SophisticatedStorageTest.run(test); else test.succeed(); }
     @GameTest(template = "empty", timeoutTicks = 120)
+    public static void foreignblocksplacebesidepieces(GameTestHelper test) { new PaletteGameTestScenarios().foreignBlocksPlaceBesidePieces(test); }
+    @GameTest(template = "empty", timeoutTicks = 120)
     public static void oversizedstoragetransfers(GameTestHelper test) { new PaletteGameTestScenarios().oversizedStorageTransfers(test); }
     @GameTest(template = "empty", timeoutTicks = 120)
     public static void stepsalwaysusemultipartplacement(GameTestHelper test) { new PaletteGameTestScenarios().stepsAlwaysUseMultipartPlacement(test); }
