@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.30
+
+For Minecraft 1.21.1 and 26.3, on Fabric and NeoForge.
+
+- Built and tested against Offgrid 1.0.7, which is now the minimum Offgrid version. Clutter No More stays at 3.1.3.
+- No gameplay changes. If sand or Sophisticated Storage barrels replace the block you click instead of landing beside it, that is Create: Food 3.1.0's block conversion; see the compatibility notes for the config switch.
+
 ## 0.1.0-alpha.28
 
 For Minecraft 1.21.1 and 26.3, on Fabric and NeoForge. Supersedes the 1.21.1 NeoForge alpha.27.1 patch.
