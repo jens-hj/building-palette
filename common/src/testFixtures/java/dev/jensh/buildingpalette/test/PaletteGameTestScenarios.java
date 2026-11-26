@@ -13,6 +13,49 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 
 public final class PaletteGameTestScenarios {
+    /** Blocks the palette does not manage (sand, a barrel) go beside whatever piece they are clicked on. */
+    public void foreignBlocksPlaceBesidePieces(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(3, 3, 3));
+        var player = (net.minecraft.server.level.ServerPlayer)test.makeMockServerPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        String oak = "minecraft:oak_planks", stone = "minecraft:stone_bricks";
+        // Native slab, vertical slab, step, vertical step, then carriers: corner, stair, mixed.
+        Cells[] hosts = {
+            new Cells().place(0b00110011, oak), new Cells().place(0b11001100, oak), new Cells().place(0b00001111, oak),
+            new Cells().place(0b01010101, oak), new Cells().place(0b00000011, oak), new Cells().place(0b00010001, oak),
+            new Cells().place(0b00000001, oak), new Cells().place(0b00111111, oak), new Cells().place(0b00001111, oak).place(0b00110000, stone)};
+        java.util.List<String> failures = new java.util.ArrayList<>();
+        try {
+            for (boolean precise : new boolean[]{false, true}) for (Item item : new Item[]{Items.SAND, Items.BARREL, Items.COBBLESTONE}) for (Cells host : hosts) for (Direction face : Direction.values()) {
+                PlacementPreferences.set(player, precise);
+                for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) level.setBlock(near, Blocks.AIR.defaultBlockState(), 3);
+                Placement.store(level, pos, host, false);
+                var before = level.getBlockState(pos);
+                net.minecraft.world.phys.BlockHitResult hit = null;
+                for (int cell = 0; cell < 8 && hit == null; cell++) if (host.at(cell) != null) {
+                    var centre = new net.minecraft.world.phys.Vec3(pos.getX() + (cell & 1) * .5 + .25, pos.getY() + ((cell >> 1) & 1) * .5 + .25, pos.getZ() + ((cell >> 2) & 1) * .5 + .25);
+                    var from = centre.add(net.minecraft.world.phys.Vec3.atLowerCornerOf(face.getUnitVec3i()).scale(1.5));
+                    var clip = level.clip(new net.minecraft.world.level.ClipContext(from, centre, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                    if (clip.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && clip.getBlockPos().equals(pos) && clip.getDirection() == face) hit = clip;
+                }
+                if (hit == null) continue;
+                var eye = hit.getLocation().add(net.minecraft.world.phys.Vec3.atLowerCornerOf(face.getUnitVec3i()).scale(2));
+                player.setPos(eye.x, eye.y - player.getEyeHeight(), eye.z);
+                player.setItemInHand(hand, new ItemStack(item, 8));
+                var result = player.gameMode.useItemOn(player, level, player.getMainHandItem(), hand, hit);
+                Cells after = Placement.existing(level, pos);
+                String where = item + " on " + face + " of " + before.getBlock() + " " + Integer.toBinaryString(host.occupied()) + (precise ? " precise" : "");
+                if (after == null || after.occupied() != host.occupied() || level.getBlockState(pos).getBlock() != before.getBlock())
+                    failures.add(where + " replaced the piece with " + level.getBlockState(pos) + " (" + result + ")");
+                else if (result.consumesAction() && !level.getBlockState(pos.relative(face)).is(((BlockItem)item).getBlock()))
+                    failures.add(where + " did not land beside the piece (" + result + ")");
+            }
+        } finally { PlacementPreferences.remove(player); }
+        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) level.setBlock(near, Blocks.AIR.defaultBlockState(), 3);
+        test.assertTrue(failures.isEmpty(), failures.size() + " wrong placements: " + String.join("; ", failures.subList(0, Math.min(12, failures.size()))));
+        test.succeed();
+    }
     public void stepsAlwaysUseMultipartPlacement(GameTestHelper test) {
         var level = test.getLevel();
         var pos = test.absolutePos(new BlockPos(2, 2, 2));
