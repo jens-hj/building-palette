@@ -66,3 +66,7 @@ NeoForge shader testing is currently blocked by the published renderer versions:
 Oversized storage withdrawals preserve excess material in the source and cap the cursor at 512 units. Regression coverage includes left/right pickup, shift-click, collection, and fractional storage descriptions on both loaders.
 
 Sophisticated Core sorting on NeoForge uses exact material balances for Building Palette stacks, merging whole and partial stacks of the same item and components without changing shape. Stack upgrades, excluded slots, and memory-slot placement retain their normal behavior. Manual merges also honor upgraded capacity. Tests use real Sophisticated Storage barrels, including repeated sorting, `169 + 0+`, full fractional-stair inventories, and ordinary non-material items. Run with `-Psophisticated`.
+
+## Create: Food block conversion
+
+Create: Food 3.1.0 converts a clicked block when the block and the held item together match any two-item crafting recipe. In packs with Supplementaries, placing sand on a block turns that block into suspicious sand; with Sophisticated Storage, placing one of its barrels replaces the clicked block. This was observed on Minecraft 1.21.1, on ordinary blocks and without Building Palette. Set `enable_display_interactions = false` under `[blocks.display]` in `createfood-server.toml` (the world's `serverconfig` folder or the server's `config` folder) to stop it.

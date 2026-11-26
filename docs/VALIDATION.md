@@ -1,5 +1,13 @@
 # Validation — 2026-11-06
 
+## Offgrid 1.0.7 — alpha.30
+
+Built and tested against Offgrid 1.0.7 and Clutter No More 3.1.3. The Offgrid methods the optional mixins target (`Blocklogging.compute`/`fit`, `Covers.raw`, `Surfaces.offsetFor`) keep their earlier signatures. On 26.3 all 31 NeoForge and 29 Fabric server tests passed, the shared model suite passed 414,333 assertions, and the muted client suite passed on both loaders on a private display.
+
+A new server test places sand, cobblestone and a barrel on every face of native slabs, vertical slabs, steps, vertical steps and combined blocks, in both placement modes: the piece is unchanged and the block lands beside it.
+
+A report of sand and Sophisticated Storage barrels replacing the clicked block in a 1.21.1 pack was traced to Create: Food 3.1.0, not to Building Palette, Clutter No More or Offgrid; the 1.21.1 branch's validation notes hold the details.
+
 ## Shared loader release — alpha.28
 
 All four artifacts share alpha.28. Tool-swapper integration passes the real-upgrade regression on NeoForge 1.21.1 (30 tests), NeoForge 26.3 (30 tests), and Fabric 1.21.1 (29 tests). With optional Sophisticated mods absent, the server suites pass on both versions/loaders: 30 NeoForge tests per version, 29 Fabric tests on 1.21.1 and 28 on 26.3. Both complete builds pass the 414,333-assertion material/geometry suite. The Fabric 1.21.1 production jar's injection target was verified to use intermediary Minecraft names, while the optional mod's method remains unmapped.
