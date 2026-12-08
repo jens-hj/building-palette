@@ -75,6 +75,8 @@ public final class NeoPaletteTests {
     @GameTest(template = "empty", timeoutTicks = 120)
     public static void remaindertransfers(GameTestHelper test) { new PaletteGameTestScenarios().remainderTransfers(test); }
     @GameTest(template = "empty", timeoutTicks = 120)
+    public static void shapecomparisonsterminate(GameTestHelper test) { new PaletteGameTestScenarios().shapeComparisonsTerminate(test); }
+    @GameTest(template = "empty", timeoutTicks = 120)
     public static void multipartpersistence(GameTestHelper test) { new PaletteGameTestScenarios().multipartPersistence(test); }
     @GameTest(template = "empty", timeoutTicks = 120, required = false)
     public static void networkstoreswholeblocks(GameTestHelper test) { if (!net.neoforged.fml.ModList.get().isLoaded("omnivault")) { test.succeed(); return; } new OmniVaultScenarios().networkStoresWholeBlocks(test); }

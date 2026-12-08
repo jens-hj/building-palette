@@ -61,6 +61,8 @@ public final class FabricPaletteTests {
     @GameTest(template = EMPTY, timeoutTicks = 120)
     public void remainderTransfers(GameTestHelper test) { new PaletteGameTestScenarios().remainderTransfers(test); }
     @GameTest(template = EMPTY, timeoutTicks = 120)
+    public void shapeComparisonsTerminate(GameTestHelper test) { new PaletteGameTestScenarios().shapeComparisonsTerminate(test); }
+    @GameTest(template = EMPTY, timeoutTicks = 120)
     public void multipartPersistence(GameTestHelper test) { new PaletteGameTestScenarios().multipartPersistence(test); }
     @GameTest(template = EMPTY, timeoutTicks = 120, required = false)
     public void networkStoresWholeBlocks(GameTestHelper test) { if (!FabricLoader.getInstance().isModLoaded("omnivault")) { test.succeed(); return; } new OmniVaultScenarios().networkStoresWholeBlocks(test); }
