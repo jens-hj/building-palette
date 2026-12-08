@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+For Minecraft 1.21.1 on NeoForge.
+
+- Create item vaults store building material as full blocks. Slabs, stairs, steps, corners and any other shape put into a vault by funnels, chutes, packagers or anything else become blocks of the same material, with nothing rounded away, and join the stack that is already there. A vault holds one partly filled stack per material at most.
+- Shapes already in a vault are gathered into blocks the next time the vault is loaded or changes size.
+- Take material out as blocks and change its shape with Alt + scroll. Vaults carried on contraptions keep what they hold until they are placed again.
+
 ## 0.1.0
 
 For Minecraft 1.21.1 and 26.3, on Fabric and NeoForge. First stable release.
