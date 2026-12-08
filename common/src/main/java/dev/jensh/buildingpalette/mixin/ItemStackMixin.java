@@ -11,6 +11,18 @@ public abstract class ItemStackMixin implements RawStack {
     @Shadow private int count;
     @Override public void palette$rawCount(int count) { this.count = count; }
     @Unique private static final String PALETTE$SELF = ItemStack.class.getName();
+    @Unique private static final ThreadLocal<int[]> PALETTE$COMPARING = ThreadLocal.withInitial(() -> new int[1]);
+
+    /** Clutter No More answers a failed comparison by comparing both stacks converted to their first
+     * shape, and does so again for that comparison. Conversion that conserves material can leave the
+     * stacks unequal and still shapes of one set, so the retries never end: allow one, then compare plainly. */
+    @com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod(method = "isSameItemSameComponents")
+    private static boolean palette$boundedComparison(ItemStack first, ItemStack second, com.llamalad7.mixinextras.injector.wrapoperation.Operation<Boolean> original) {
+        int[] depth = PALETTE$COMPARING.get();
+        if (depth[0] >= 2) return first.is(second.getItem()) && (first.isEmpty() && second.isEmpty() || java.util.Objects.equals(first.getComponents(), second.getComponents()));
+        depth[0]++;
+        try { return original.call(first, second); } finally { depth[0]--; }
+    }
 
     @Inject(method = "validateStrict", at = @At("RETURN"), cancellable = true)
     private static void palette$validBalance(ItemStack stack, CallbackInfoReturnable<com.mojang.serialization.DataResult<ItemStack>> cir) {
