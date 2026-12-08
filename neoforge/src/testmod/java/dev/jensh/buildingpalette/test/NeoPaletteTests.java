@@ -47,6 +47,7 @@ public final class NeoPaletteTests {
             event.register(Registries.TEST_FUNCTION, BuildingPalette.id("furnaceremainder"), () -> helper -> new PaletteGameTestScenarios().furnaceRemainder(helper));
             event.register(Registries.TEST_FUNCTION, BuildingPalette.id("materialstacks"), () -> helper -> new PaletteGameTestScenarios().materialStacks(helper));
             event.register(Registries.TEST_FUNCTION, BuildingPalette.id("remaindertransfers"), () -> helper -> new PaletteGameTestScenarios().remainderTransfers(helper));
+            event.register(Registries.TEST_FUNCTION, BuildingPalette.id("shapecomparisonsterminate"), () -> helper -> new PaletteGameTestScenarios().shapeComparisonsTerminate(helper));
             event.register(Registries.TEST_FUNCTION, BuildingPalette.id("multipartpersistence"), () -> helper -> new PaletteGameTestScenarios().multipartPersistence(helper));
         });
         bus.addListener((RegisterGameTestsEvent event) -> {
@@ -82,6 +83,7 @@ public final class NeoPaletteTests {
             event.registerTest(BuildingPalette.id("furnaceremainder"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BuildingPalette.id("furnaceremainder")), new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD, BuildingPalette.id("empty"), 100, 1, true, net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, false, 0)));
             event.registerTest(BuildingPalette.id("materialstacks"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BuildingPalette.id("materialstacks")), new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD, BuildingPalette.id("empty"), 100, 1, true, net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, false, 0)));
             event.registerTest(BuildingPalette.id("remaindertransfers"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BuildingPalette.id("remaindertransfers")), new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD, BuildingPalette.id("empty"), 100, 1, true, net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, false, 0)));
+            event.registerTest(BuildingPalette.id("shapecomparisonsterminate"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BuildingPalette.id("shapecomparisonsterminate")), new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD, BuildingPalette.id("empty"), 100, 1, true, net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, false, 0)));
             event.registerTest(BuildingPalette.id("multipartpersistence"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BuildingPalette.id("multipartpersistence")), new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD, BuildingPalette.id("empty"), 100, 1, true, net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, false, 0)));
         });
     }

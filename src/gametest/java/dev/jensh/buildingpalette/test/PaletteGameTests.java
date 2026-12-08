@@ -31,5 +31,6 @@ public final class PaletteGameTests {
     @GameTest public void furnaceRemainder(GameTestHelper test) { new PaletteGameTestScenarios().furnaceRemainder(test); }
     @GameTest public void materialStacks(GameTestHelper test) { new PaletteGameTestScenarios().materialStacks(test); }
     @GameTest public void remainderTransfers(GameTestHelper test) { new PaletteGameTestScenarios().remainderTransfers(test); }
+    @GameTest public void shapeComparisonsTerminate(GameTestHelper test) { new PaletteGameTestScenarios().shapeComparisonsTerminate(test); }
     @GameTest public void multipartPersistence(GameTestHelper test) { new PaletteGameTestScenarios().multipartPersistence(test); }
 }

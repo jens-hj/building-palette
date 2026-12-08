@@ -961,6 +961,31 @@ public final class PaletteGameTestScenarios {
         test.succeed();
     }
 
+    /** Clutter No More retries a failed stack comparison on converted stacks; that retry must always end. */
+    public void shapeComparisonsTerminate(GameTestHelper test) {
+        java.util.List<String> failures = new java.util.ArrayList<>();
+        // 4096 stands for a storage-mod stack past the palette's capacity, which conversion leaves as it is.
+        int[] amounts = {1, 3, 7, 64, 511, 4096};
+        for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (Materials.get(new ItemStack(item)) == null) continue;
+            java.util.List<Item> set = new java.util.ArrayList<>(dev.jensh.buildingpalette.platform.Platform.INSTANCE.shapes(item));
+            set.add(item);
+            for (Item other : set) for (int left : amounts) for (int right : amounts) {
+                ItemStack a = sized(item, left), b = sized(other, right);
+                try { ItemStack.isSameItemSameComponents(a, b); ItemStack.isSameItemSameComponents(b, a); }
+                catch (StackOverflowError overflow) { if (failures.size() < 20) failures.add(a + " " + a.getComponentsPatch() + " vs " + b + " " + b.getComponentsPatch()); }
+            }
+        }
+        test.assertTrue(failures.isEmpty(), "Stack comparison recursed without end: " + failures);
+        test.succeed();
+    }
+    /** A stack holding about this many units; odd amounts leave a sealed remainder. */
+    private static ItemStack sized(Item item, int units) {
+        ItemStack stack = new ItemStack(item);
+        if (units > 512) { stack.setCount(units); return stack; }
+        return Materials.get(stack) == null ? stack : MaterialStacks.withUnits(stack, units);
+    }
+
     public void multipartPersistence(GameTestHelper test) {
         BlockPos pos = test.absolutePos(new BlockPos(1, 1, 1));
         test.getLevel().setBlock(pos, BuildingPalette.MULTIPART.get().defaultBlockState(), 3);
