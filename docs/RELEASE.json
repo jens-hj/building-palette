@@ -3,52 +3,52 @@
   "url": "https://modrinth.com/mod/building-palette",
   "status": "withheld",
   "requested_status": "unlisted",
-  "version": "0.1.0-alpha.30",
+  "version": "0.1.0",
   "minecraft_version": "26.3",
-  "version_type": "alpha",
+  "version_type": "release",
   "environment": "client_and_server",
   "releases": {
     "fabric": {
-      "version_id": "3akFHR9d",
-      "version": "0.1.0-alpha.30+26.3-fabric",
-      "url": "https://modrinth.com/mod/building-palette/version/3akFHR9d",
+      "version_id": "qvRnMMfU",
+      "version": "0.1.0+26.3-fabric",
+      "url": "https://modrinth.com/mod/building-palette/version/qvRnMMfU",
       "files": [
         {
-          "filename": "building-palette-0.1.0-alpha.30-fabric.jar",
+          "filename": "building-palette-0.1.0-fabric.jar",
           "hashes": {
-            "sha1": "4177677d898013aa28aa9de4c1e7f37a268b05d8",
-            "sha512": "6b44ee669678cfcb786d10031c7ade897eaef924b885fbed2b4f02b00ce8356387c6abc9e4fb7eaf4f8dda25050789273dd4e77d6b1ebc97d769eab2436a9c84"
+            "sha1": "fb674bc11b4c800e179f2784f91812e060646360",
+            "sha512": "adbddec216e2301a6ccac949681940d6ff17fd7d80fcfa648fc5eb7f1b498aa77fde058a9a8ea96872141f9915c80e06c81fb434cd7df8995872410da81fb46d"
           },
           "primary": true
         },
         {
-          "filename": "building-palette-0.1.0-alpha.30-fabric-sources.jar",
+          "filename": "building-palette-0.1.0-fabric-sources.jar",
           "hashes": {
-            "sha512": "ded90d50d27928e03514ae5c0e433689a40b67303174558018467c99482f229938848d966007e3087aa06e45b82bb4b460d1cab472966a324e699cf08a5060e4",
-            "sha1": "74f70838b4028cb223be262ff208303ee8ed4e47"
+            "sha1": "ba463bcd8aadb3b9f685a4d9e12e174eeb0112f3",
+            "sha512": "26d0d54bcc44f046464166a0cf92d96866011c000e0d5d4ec4ba8ca8bbab3e00d5c9bf2a7c7f2d358fc49524ba2e62286914a99ac292891896dd21cb0d9ffcf2"
           },
           "primary": false
         }
       ]
     },
     "neoforge": {
-      "version_id": "yp76HcDl",
-      "version": "0.1.0-alpha.30+26.3-neoforge",
-      "url": "https://modrinth.com/mod/building-palette/version/yp76HcDl",
+      "version_id": "6qrsBo54",
+      "version": "0.1.0+26.3-neoforge",
+      "url": "https://modrinth.com/mod/building-palette/version/6qrsBo54",
       "files": [
         {
-          "filename": "building-palette-0.1.0-alpha.30-neoforge.jar",
+          "filename": "building-palette-0.1.0-neoforge.jar",
           "hashes": {
-            "sha1": "f2c0b288d60ab22de47af84317914bc38b6a103b",
-            "sha512": "43651b3cc34a8f92293a805866bcba8a8cc4fe9a23fbca5a509df088a513c62b753454244cbfa9792469873c94d06ca9dc58bdd32d607129bd4532a42d04650f"
+            "sha1": "ee6920105c73a87edbce5a19fee2a0b0edbf2245",
+            "sha512": "f58860d31271dd3179cc1cef137264485091d0068dea28eb1198182fe8b6feeeb94af90d6f534f26c1c8b3c141058b15602a1d3d266ede225cf715eedbd93da8"
           },
           "primary": true
         },
         {
-          "filename": "building-palette-0.1.0-alpha.30-neoforge-sources.jar",
+          "filename": "building-palette-0.1.0-neoforge-sources.jar",
           "hashes": {
-            "sha512": "ce875a1e999b4ff5b8c5691eccac2d746907c082ca050562780635ebb6ab8195f5c67d532454d2ac55cf17cbdbd93130018cf71918b1c08ec9af129aac5264e3",
-            "sha1": "1558dce564f25127daca9d20bac7edad36a99929"
+            "sha1": "e042b48257ffb375d88afcc2340d0056b811f2e5",
+            "sha512": "36929395abacd367d076d19d7da7213cb8760687cc463924be9b68cff48a555a2f5e97c338a0056b0dcaa99d3bb2d11933f9d3fa23a6f6a3c48ad5e20c2e5c86"
           },
           "primary": false
         }
