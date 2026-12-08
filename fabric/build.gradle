@@ -165,7 +165,7 @@ modrinth {
     projectId = 'hBaJZHIg'
     versionNumber = "${project.version}+${project.minecraft_version}-fabric"
     versionName = "${project.version} (Fabric ${project.minecraft_version})"
-    versionType = 'alpha'
+    versionType = 'release'
     environment = 'client_and_server'
     uploadFile = jar
     additionalFiles { sourcesJar(tasks.named('sourcesJar')) }

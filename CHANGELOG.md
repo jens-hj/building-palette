@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0
+
+For Minecraft 1.21.1 and 26.3, on Fabric and NeoForge. First stable release.
+
+- Fixed a server crash when a Create belt or another machine compared two shapes of the same material, for example a storage-sized stack of slabs against its full blocks. Worlds that crashed on loading such a machine load again.
+- Building Palette leaves alpha. Versions are now plain numbers on the release channel.
+
 ## 0.1.0-alpha.30
 
 For Minecraft 1.21.1 and 26.3, on Fabric and NeoForge.
