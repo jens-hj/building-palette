@@ -128,7 +128,7 @@ modrinth {
     projectId = 'hBaJZHIg'
     versionNumber = "${project.version}+${project.minecraft_version}-neoforge"
     versionName = "${project.version} (NeoForge ${project.minecraft_version})"
-    versionType = 'alpha'
+    versionType = 'release'
     environment = 'client_and_server'
     uploadFile = jar
     additionalFiles { sourcesJar(tasks.named('sourcesJar')) }

@@ -50,7 +50,7 @@ NeoForge requirements:
 
 Fabric API and Mod Menu are only used on Fabric. Forge is not supported. Use the same loader on client and server. A Fabric-to-NeoForge modpack migration is separate from updating Building Palette.
 
-This alpha is for a copied instance and disposable world first. Existing ordinary items are valued by their current shape's physical volume. Historical losses from prior Clutter No More conversions cannot be reconstructed.
+Try it on a copied instance and disposable world first. Existing ordinary items are valued by their current shape's physical volume. Historical losses from prior Clutter No More conversions cannot be reconstructed.
 
 Selected native shapes remain real ingredients: select slabs for a barrel and full planks for a chest. The companion disables Clutter No More's broad shape-ingredient substitution and recipe replacements. Crafting output slots cannot be scrolled. Fractional leftover material never satisfies an ingredient or burns as a whole fuel item.
 
@@ -106,4 +106,4 @@ python scripts/neoforge-world-test.py     # native NeoForge save, edit, and reop
 
 NeoForge graphics integration can be tested with `-PneoGraphics` (Sodium 0.9.3-beta.4) and `-PneoBackpack`. The currently published Iris 1.11.7 is incompatible with that Sodium version; NeoForge shader testing awaits a compatible upstream release. See [compatibility notes](docs/COMPATIBILITY.md).
 
-Release numbering is shared across Minecraft branches: each release advances `alpha.N` for both 1.21.1 and 26.3. Minecraft and loader variants belong in release metadata, not additional alpha subversions.
+Release numbering is shared across Minecraft branches: each release uses one version number for both 1.21.1 and 26.3. Minecraft and loader variants belong in release metadata, not additional subversions.
