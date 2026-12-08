@@ -7,7 +7,7 @@
 > - Same mod ID, registry IDs, data components and block entity data as the 26.3 builds
 > - Differences from 26.3: mining cracks and outlines use the 1.21.1 renderer hooks; native slabs and steps keep their normal item icon; pick-block is sent by the client, as 1.21.1 resolves it there
 > - Gradle runs on Java 25 (Loom) and compiles with a Java 21 toolchain; `nix develop` provides both
-> - Server tests: `./gradlew build :neoforge:runGameTestServer :fabric:runGameTest`. Add `-PoptionalMods` to put Traveler's Backpack and OmniVault on the runtime
+> - Server tests: `./gradlew build :neoforge:runGameTestServer :fabric:runGameTest`. Add `-PoptionalMods` to put Traveler's Backpack and OmniVault on the runtime, and `-Pcreate` (NeoForge) for the Create vault test
 > - Client tests: `python scripts/headless-test.py ./gradlew --no-daemon :neoforge:runClientTest` (or `:fabric:runClientTest`)
 > - `:fabric:prodGameTest` and `:fabric:prodClientTest` run the same suites against the remapped release jar; `-Psodium` adds Sodium to the client run
 > - NeoForge only: `-PpackMods=/path/to/instance/mods` runs either suite inside a modpack
